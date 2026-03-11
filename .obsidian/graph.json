@@ -1,0 +1,44 @@
+{
+  "collapse-filter": true,
+  "search": "",
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": false,
+  "showOrphans": true,
+  "collapse-color-groups": false,
+  "colorGroups": [
+    {
+      "query": "path:\"Programming Languages/Java Notes\"  ",
+      "color": {
+        "a": 1,
+        "rgb": 16750418
+      }
+    },
+    {
+      "query": "path:Frameworks  ",
+      "color": {
+        "a": 1,
+        "rgb": 13220595
+      }
+    },
+    {
+      "query": "file: Programming Languages",
+      "color": {
+        "a": 1,
+        "rgb": 16711680
+      }
+    }
+  ],
+  "collapse-display": false,
+  "showArrow": false,
+  "textFadeMultiplier": 0,
+  "nodeSizeMultiplier": 1.47016632016632,
+  "lineSizeMultiplier": 1.28679833679834,
+  "collapse-forces": true,
+  "centerStrength": 0.518713248970312,
+  "repelStrength": 10,
+  "linkStrength": 1,
+  "linkDistance": 250,
+  "scale": 1.0534979423868294,
+  "close": true
+}
