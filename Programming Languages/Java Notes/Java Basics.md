@@ -180,158 +180,6 @@ do {
 ```
 
 
-## Basic Class/Functions/Methods
-
-in both cases java calls them methods
-
-- static methods = python functions (**not tied to an object**)
-- non-static methods/instance = python methods (**tied to an object**)
-
-format of most static methods (signature)
-
-`public static *return-type* *method-name* (*parameters*)`
-
-declaration of main method
-
-- `public static void main (String[] args){...}` // entry point of Java programs
-    - `String[] args` is for command-line arguments passed to the program
-
-call static methods by their name and their inputs
-```java
-public class Main {
-  static void myMethod() {
-    System.out.println("I just got executed!");
-  }
-
-  public static void main(String[] args) {
-    myMethod();
-  }
-}
-
-// Outputs "I just got executed!"
-```
-
-
-Access Modifiers for Class and Methods 
-*note* top-level class can only be public/no modifier (package restricted)
-
-| Modifier    | **Class** | **Package** | **Subclass** | **World** |
-| ----------- | --------- | ----------- | ------------ | --------- |
-| Public      | Y         | Y           | Y            | Y         |
-| Protected   | Y         | Y           | Y            | N         |
-| No Modifier | Y         | Y           | N            | N         |
-| Private     | Y         | N           | N            | N         |
-### Method Modifiers (Overriding)
-
-Narrowing/widening **does** apply here. Subclass can widen or keep the same, but **never narrow**:
-
-java
-
-```java
-class Animal {
-    protected void speak() { }
-}
-
-class Dog extends Animal {
-    public void speak() { }    // ✅ widening
-    private void speak() { }   // ❌ narrowing — breaks Animal's contract
-}
-```
-
-The reason: if someone holds an `Animal` reference, Java guarantees `speak()` is at least `protected`. Narrowing it breaks that promise.
-
----
-
-### Class Modifiers (Extending)
-
-Narrowing/widening **does not** apply here. The subclass picks its own modifier freely — the only requirement is that it can **see** the parent:
-
-java
-
-```java
-// package: animals
-class Animal { }           // package-private
-
-// same package
-public class Dog extends Animal { }  // ✅ Dog is public, Animal is package-private — fine
-
-// different package
-public class Bird extends Animal { } // ❌ can't see Animal, won't compile
-```
-
-And once extended, each class is governed by its **own** modifier independently:
-
-java
-
-```java
-// different package, using Dog
-Dog d = new Dog();   // ✅ Dog is public
-Animal a;            // ❌ Animal is package-private, invisible here
-```
-
----
-
-### The Core Distinction
-
-- **Methods** → narrowing/widening matters because overriding creates a **contract**
-- **Classes** → no contract, just ask **"can I see the parent?"** — if yes, extend it with whatever modifier you want
-
-___
-### Other Key Words
-`static` - Belongs to the **class itself**, not to any instance. You don't need to create an object to use it:
-
-```java
-class MathHelper {
-    static int add(int a, int b) { return a + b; }
-}
-
-MathHelper.add(2, 3);  // ✅ no object needed
-```
-
-`non-static` - Belongs to instances, each object has its own copy
-```java
-class Dog {
-    String name;  // each Dog object has its own name
-}
-
-Dog d1 = new Dog();
-d1.name = "Rex";
-Dog d2 = new Dog();
-d2.name = "Buddy";  // d1.name is still "Rex"
-```
-
-`void`- Just means the method **returns nothing**:
-```java
-void bark() { System.out.println("woof"); }  // no return statement needed
-int getAge() { return 5; }                   // must return an int
-```
-
-`final` - Means **can't be changed** — but what "changed" means depends on context:
-```java
-// final variable — can't be reassigned
-final int x = 5;
-x = 10;  // ❌ compile error
-
-// final method — can't be overridden by subclass
-class Animal {
-    final void breathe() { }
-}
-class Dog extends Animal {
-    void breathe() { }  // ❌ can't override a final method
-}
-
-// final class — can't be extended at all
-final class Animal { }
-class Dog extends Animal { }  // ❌ can't extend a final class
-```
-
-| Keyword            | Means                                 |
-| ------------------ | ------------------------------------- |
-| `static`           | belongs to the class, not an instance |
-| `void`             | method returns nothing                |
-| `final` (variable) | can't be reassigned                   |
-| `final` (method)   | can't be overridden                   |
-| `final` (class)    | can't be extended                     |
 
 ## User input
 
@@ -402,6 +250,8 @@ length is an attribute `.length` , don’t use it like a method `~~.length()~~`
 
 - `Arrays.toString(arr_name)` - puts it into a string so u can use or print
 - `Arrays.deepToString(arr_name)` - same as above but for multi-dimensional arrays
+- `Arrays.equals(arr1,arr2)` - to check the equality of the contents
+- `Arrays.deepEquals(arr1,arr2)`- same as equals but for 2d/+
 - `Arrays.sort(*arr_name)` - sorts the array
 
 ### Iterating
@@ -413,3 +263,64 @@ for (int i = 0; i < intArray.length; i++) {
 ```
 
 or use element base loop
+
+
+## Stack & Heap JVM
+Stack is used to store local variables & function call information
+Heap is used to store objects created with the ==new== keyword.
+
+Stack managed by JVM.
+Heap managed by the garbage collector.
+![[Pasted image 20260310221204.png]]
+
+[Java Visualizer](https://cscircles.cemc.uwaterloo.ca/java_visualize/#mode=edit)
+### Garbage Collector
+- Java automatically **frees heap memory** for objects that are no longer referenced
+- You don't manually free memory like in C/C++
+
+**How it works roughly:**
+- GC runs periodically in the background
+- It finds objects with **no references** pointing to them and deletes them
+- You can't control exactly _when_ it runs, but you can suggest it with `System.gc()` (not guaranteed)
+
+## Generic Types
+use T as a placeholder of a type 
+
+```java
+// T is the placeholder
+public class Box<T> {
+    T item;
+    
+    void put(T item) {
+        this.item = item;
+    }
+    
+    T get() {
+        return item;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        // T gets replaced with Integer
+        Box<Integer> intBox = new Box<>();
+        intBox.put(42);
+        System.out.println(intBox.get());  // 42
+        
+        // same class, T gets replaced with String
+        Box<String> strBox = new Box<>();
+        strBox.put("hello");
+        System.out.println(strBox.get());  // hello
+        
+        // same class, T gets replaced with Dog
+        Box<Dog> dogBox = new Box<>();
+        dogBox.put(new Dog("Rex"));
+        System.out.println(dogBox.get().name);  // Rex
+    }
+}
+```
+Same class, works for any type. 
+Without generics you'd need `IntBox`, `StringBox`, `DogBox` as separate classes which is obviously impractical.
+
+class name = what the thing is 
+<type> = what the thing holds/works with

@@ -1,3 +1,4 @@
 - [[Java]]
 - [[SQL Notes]]
 - [[Python Notes]]
+- [[Go Notes]]
