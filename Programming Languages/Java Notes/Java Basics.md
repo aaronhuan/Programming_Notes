@@ -61,7 +61,31 @@ public class Main{
 }
 ```
 
-#### Strings
+##### Primitive Wrapper Class
+Wrapper Classes allow Data structures like `ArrayList` to hold an `Integer`
+ *also allows additional built-in methods such as `Integer.MAX_VALUE` and `Integer.parseInt("42")`*
+
+will have to use `.equals` and not `==`/`!=`
+
+boxing = convert primitive → wrapper class
+
+autoboxing = automatic conversion (boxing)
+
+unboxing= reverse boxing, wrapper class → primitive
+
+auto-unboxing = automatic conversion (unboxing)
+
+```java
+int i =5;
+Integer ii = new Integer(i); //boxing 
+Integer jj = i; // autoboxing
+
+int i = ii.intValue(); //unboxing
+int i = ii; // auto-unboxing 
+
+```
+
+##### Strings
 Strings are reference type
 ``` String message = new String("Hello World")``` is redundant 
 do: ```String message = "Hello World"```
@@ -78,7 +102,7 @@ String message = "Hello World";
 String message2 = new String("Hello World"); // different address 
 ```
 
-##### Some String Methods 
+###### Some String Methods 
 modifications will always return new string object (so redefine it if u want to keep modification)
 
 `.equals()` → check equivalence
@@ -93,7 +117,7 @@ modifications will always return new string object (so redefine it if u want to 
 `.replace(,)` → replace target w/ replacement
 `.trim()` → remove white space
 
-##### String Builder
+###### String Builder
 manipulating String without having to remake -> reassign b/c Java Strings are immutable 
 	`StringBuilder sb = newStringBuilder();` ← init
 
