@@ -288,7 +288,6 @@ for (int i = 0; i < intArray.length; i++) {
 
 or use element base loop
 
-
 ## Stack & Heap JVM
 Stack is used to store local variables & function call information
 Heap is used to store objects created with the ==new== keyword.
@@ -306,6 +305,8 @@ Heap managed by the garbage collector.
 - GC runs periodically in the background
 - It finds objects with **no references** pointing to them and deletes them
 - You can't control exactly _when_ it runs, but you can suggest it with `System.gc()` (not guaranteed)
+
+## Generic Types
 
 ## Generic Types
 use T as a placeholder of a type 
@@ -348,3 +349,6 @@ Without generics you'd need `IntBox`, `StringBox`, `DogBox` as separate classes 
 
 class name = what the thing is 
 <type> = what the thing holds/works with
+
+
+

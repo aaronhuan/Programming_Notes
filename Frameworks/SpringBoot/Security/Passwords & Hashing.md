@@ -24,7 +24,7 @@ Same password -> different hashes b/c salt is different
 
 2. Cost factor - BCrypt is intentionally slow. The `10` in `$2a$10$...` means it runs the hash 2^10 = 1024 times. This makes brute force attacks take way longer.
 
-*My Code example* 
+## *My Code example* 
 In `UserProfileService.create()`:
 ````java
 userProfile.setPassword(passwordEncoder.encode(userProfile.getPassword()));

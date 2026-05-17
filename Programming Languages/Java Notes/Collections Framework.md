@@ -160,11 +160,22 @@ make it: TreeMap`< *key type, value type*> list = new TreeMap<>();`
 
 ## Queue/ Deque
 
-Fifo → first in first out
+*Can use linkedlist when needed 
+```Java
+// For Stack (LIFO)
+Deque<Integer> stack = new ArrayDeque<>(); 
+stack.offerFirst(1); // Push to head
+stack.pollFirst();   // Pop from head
+stack.peekFirst();   // Peek at head
 
-*Can use linkedlist
+// For Queue (FIFO)
+Deque<Integer> queue = new ArrayDeque<>();
+queue.offerLast(1);  // Add to tail
+queue.pollFirst();   // Remove from head
+queue.peekFirst();   // Look at head
+```
 
-### ArrayDeque
+#### ArrayDeque
 
 combine array and queue, resizable double ended queue
 
@@ -174,7 +185,7 @@ import it: `import java.util.ArrayDeque;`
 
 make it: TreeMap`ArrayDeque<*type*> list = new ArrayDeque<>();`
 
-### PriorityQueue
+#### PriorityQueue
 
 Heap-based queue
 

@@ -16,5 +16,5 @@ CS112 Notes [Copy of CS112 Notes ](https://docs.google.com/document/d/19T8EWsMhL
 
 
 Related Frameworks
-[[SpringBoot]]
+[[SpringBoot Overview]]
 

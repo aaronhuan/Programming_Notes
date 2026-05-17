@@ -5,40 +5,33 @@
   "showAttachments": false,
   "hideUnresolved": false,
   "showOrphans": true,
-  "collapse-color-groups": false,
+  "collapse-color-groups": true,
   "colorGroups": [
+    {
+      "query": "path:Frameworks/SpringBoot  ",
+      "color": {
+        "a": 1,
+        "rgb": 7400987
+      }
+    },
     {
       "query": "path:\"Programming Languages/Java Notes\"  ",
       "color": {
         "a": 1,
-        "rgb": 16750418
-      }
-    },
-    {
-      "query": "path:Frameworks  ",
-      "color": {
-        "a": 1,
-        "rgb": 13220595
-      }
-    },
-    {
-      "query": "file: Programming Languages",
-      "color": {
-        "a": 1,
-        "rgb": 16711680
+        "rgb": 15552797
       }
     }
   ],
-  "collapse-display": false,
+  "collapse-display": true,
   "showArrow": false,
   "textFadeMultiplier": 0,
-  "nodeSizeMultiplier": 1.47016632016632,
-  "lineSizeMultiplier": 1.28679833679834,
+  "nodeSizeMultiplier": 1,
+  "lineSizeMultiplier": 1,
   "collapse-forces": true,
   "centerStrength": 0.518713248970312,
   "repelStrength": 10,
   "linkStrength": 1,
   "linkDistance": 250,
-  "scale": 0.623827433389539,
+  "scale": 0.6365202668922615,
   "close": true
 }
