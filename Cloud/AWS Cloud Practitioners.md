@@ -826,15 +826,15 @@ Assess → Mobilize → Migrate & Modernize
 
 ### 7 R's
 
-|Strategy|Meaning|
-|---|---|
-|Rehost|Lift and shift (as-is)|
-|Relocate|Move infrastructure as-is|
-|Replatform|Lift, tinker, shift|
-|Refactor|Rewrite the application|
-|Repurchase|Replace with a new product|
-|Retain|Keep as-is for now|
-|Retire|Delete/decommission|
+| Strategy   | Meaning                                                                               |
+| ---------- | ------------------------------------------------------------------------------------- |
+| Rehost     | Lift and shift (as-is) {Rebuild the same thing on a new AWS VM}                       |
+| Relocate   | Move infrastructure as-is {Move the VMware platform that's already managing your VMs} |
+| Replatform | Lift, tinker, shift {Rehost, but swap one piece for a managed AWS service}            |
+| Refactor   | Rewrite the application {for the Cloud}                                               |
+| Repurchase | Replace with a new product                                                            |
+| Retain     | Keep as-is for now                                                                    |
+| Retire     | Delete/decommission                                                                   |
 
 ---
 
