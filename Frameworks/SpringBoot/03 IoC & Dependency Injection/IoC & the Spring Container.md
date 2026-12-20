@@ -34,6 +34,8 @@ Configured presently through
 java annotations
 java source code
 
+## To add
+- Older projects also configure the container with XML
 
 ---
 **Prev:** [[Application Properties]] · **Up:** [[SpringBoot Overview]] · **Next:** [[Spring Beans & Component Scanning]]

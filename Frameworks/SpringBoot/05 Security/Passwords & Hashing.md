@@ -111,6 +111,8 @@ Spring injects it into any class that asks for PasswordEncoder
 You call .encode() and .matches() on it
 ```
 
+## To add
+- `spring-security-crypto` is already included by `spring-boot-starter-security`, so it isn't needed twice
 
 ---
 **Prev:** [[HTTP Headers & Methods]] · **Up:** [[Security Overview]] · **Next:** [[Spring Security Pipeline]]

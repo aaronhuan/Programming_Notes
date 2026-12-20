@@ -24,6 +24,8 @@ Web scopes use `WebApplicationContext.SCOPE_REQUEST` / `SCOPE_SESSION` / `SCOPE_
 |**application**|Scoped to a web app ServletContext. Only used for web apps.|
 |**websocket**|Scoped to a web socket. Only used for web apps.|
 
+## To add
+- Singleton = one instance per Spring container (not the GoF Singleton pattern), so it must be thread-safe
 
 ---
 **Prev:** [[@Bean and @Configuration]] · **Up:** [[SpringBoot Overview]] · **Next:** [[Bean Lifecycle (@PostConstruct & @PreDestroy)]]

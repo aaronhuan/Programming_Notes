@@ -35,6 +35,8 @@ disadvantages:
 !!! by default Lazy is disabled
 avoid premature optimization
 
+## To add
+- `@Lazy` can also go on `@Bean` methods and injection points, not just classes
 
 ---
 **Prev:** [[Bean Lifecycle (@PostConstruct & @PreDestroy)]] · **Up:** [[SpringBoot Overview]] · **Next:** [[HTTP Headers & Methods]]

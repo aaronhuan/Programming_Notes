@@ -211,6 +211,10 @@ String authHeader = request.getHeader("Authorization");
 // extracts userId
 ```
 
+## To add
+- Trade-offs: a token can't be revoked before it expires
+- Refresh tokens
+- Where to store tokens on the client
 
 ---
 **Prev:** [[CORS]] · **Up:** [[Security Overview]] · **Next:** [[JwtService & JwtAuthenticationFilter]]

@@ -242,6 +242,8 @@ public class FilterConfig {
 </dependency>
 ```
 
+## To add
+- 401 vs 403 and who returns them (`ExceptionTranslationFilter`, `AuthenticationEntryPoint`, `AccessDeniedHandler`)
 
 ---
 **Prev:** [[Passwords & Hashing]] · **Up:** [[Security Overview]] · **Next:** [[SecurityConfig]]

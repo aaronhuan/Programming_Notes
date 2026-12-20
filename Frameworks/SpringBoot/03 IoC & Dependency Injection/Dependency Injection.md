@@ -94,6 +94,8 @@ public class DemoController {
 }
 ```
 
+## To add
+- Why field injection is not recommended: the field can't be `final`, it hides dependencies, and unit tests need reflection to set it
 
 ---
 **Prev:** [[Spring Beans & Component Scanning]] · **Up:** [[SpringBoot Overview]] · **Next:** [[@Autowired]]

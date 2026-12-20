@@ -20,6 +20,8 @@ Spring "Projects" = any additional Spring modules built-on top of the core Sprin
 !!! only use what you need
 can find in spring.io/projects
 
+## To add
+- What each option means: packaging (JAR vs WAR), Java version, Maven vs Gradle
 
 ---
 **Prev:** [[Common Starters & Dependencies]] · **Up:** [[SpringBoot Overview]] · **Next:** [[Main Application Class]]

@@ -37,6 +37,8 @@ type: code
 
 **Other common ones, depending on the project:** `spring-boot-starter-data-redis` (caching), `spring-kafka` or `spring-boot-starter-amqp` (messaging), `spring-boot-starter-mail`, and `spring-boot-starter-webflux` (reactive or non-blocking apps).
 
+## To add
+- DevTools: how auto-restart works and how to enable it in your IDE
 
 ---
 **Prev:** [[pom.xml]] · **Up:** [[SpringBoot Overview]] · **Next:** [[Spring Initializr]]

@@ -47,6 +47,8 @@ public class DemoController {
 }
 ```
 
+## To add
+- Bean names for `@Bean` methods (the method name) and custom names with `@Component("name")`
 
 ---
 **Prev:** [[@Autowired]] · **Up:** [[SpringBoot Overview]] · **Next:** [[@Primary]]

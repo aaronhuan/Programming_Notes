@@ -50,6 +50,8 @@ With `scanBasePackages` you can point Spring at any package name, and it will sc
 
 > [!warning] `scanBasePackages` replaces the default, so include your main package too.
 
+## To add
+- Stereotype annotations: `@Service`, `@Repository`, `@Controller` / `@RestController` as specializations of `@Component`
 
 ---
 **Prev:** [[IoC & the Spring Container]] · **Up:** [[SpringBoot Overview]] · **Next:** [[Dependency Injection]]

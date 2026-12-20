@@ -33,6 +33,8 @@ Building a traditional Spring application means handling a lot yourself before y
 > [!note]
 > Spring Boot *is* Spring. It doesn't replace the Spring Framework, it configures it for you. Under the hood it's still Spring Core, [[Dependency Injection]], Spring MVC, etc.
 
+## To add
+- WAR deployment: the main class must extend `SpringBootServletInitializer`
 
 ---
 **Up:** [[SpringBoot Overview]] · **Next:** [[Maven & Project Structure]]
