@@ -14,6 +14,7 @@ HTTP is **stateless**- every request is independent, the server remembers nothin
 | How                     | Stores "user X is logged in" in memory/DB | Server gives user a signed token, user sends it every request |
 | Server Stores anything? | yes                                       | no                                                            |
 | Good for mobile/APIs?   | not really                                | yes                                                           |
+
 JWT is stateless, token itself contains all necessary information. 
 
 ---
@@ -37,7 +38,7 @@ Each part is just **Base64 encoded** (not encrypted, just encoded — anyone can
 **Payload** — the actual data (called "claims"):
 
 
-````json
+```json
 {
   "sub": "user-uuid-123",
   "iat": 1700000000,
@@ -47,8 +48,6 @@ Each part is just **Base64 encoded** (not encrypted, just encoded — anyone can
 - `sub` = subject (who this token is for, your userId)
 - `iat` = issued at (when it was created)
 - `exp` = expiration (when it expires)
-```
-````
 
 
 
@@ -123,21 +122,21 @@ the dependencies exist as
 `secretKey = jwt.secret converted to a key object`
 
 set `secretkey` in `application.properties`:
-properties
 
-````properties
+```properties
 jwt.secret=change-me-change-me-change-me-change-me
-````
+```
 *note* `change-me...` is the 32 min string, ok for development
 
 for production
-````properties
+```properties
 jwt.secret=${JWT_SECRET}
-````
+```
 `JWT_SECRET` = environment variable 
 ```bash
 # set on computer/server, not any file in project
-export JWT_SECRET=supersecretkey
+# must be at least 32 characters (the JwtService constructor rejects shorter secrets)
+export JWT_SECRET=$(openssl rand -base64 48)
 ```
 
 ---
@@ -145,12 +144,12 @@ run this once at startup in the constructor
 `this.key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));`
 
 where is this ==`key`== used?
-aforementioned [[JWT (JSON Web Token)#*My Code example*]]
+aforementioned [[JWT (JSON Web Token)#*My Code examples*]]
 
 *note* validation also uses key
 `parseToken` method is called 
 
-````java
+```java
 // this is the full method
 public Jws<Claims> parseToken(String token) {
     return Jwts.parserBuilder()
@@ -176,7 +175,7 @@ extractSubject(token)
 parseToken(token)         ← validation happens here
     ↓ if valid
 .getBody().getSubject()   ← returns userId
-````
+```
 
 
 ## Usage of JWT
@@ -205,7 +204,7 @@ String authHeader = request.getHeader("Authorization");
 ```
 
 
-## *My Code example*s
+## *My Code examples*
 #### Service
 In `JwtService.java`
 ```java
@@ -222,7 +221,7 @@ import io.jsonwebtoken.Jwts; // main utility class (parserBuilder() and builder(
 import io.jsonwebtoken.security.Keys; //utility to convert string secret into SecretKey object
 
 //Spring framework
-import org.springframework.beans.factory.annotation.Value; // the @Value("#{}") annotation
+import org.springframework.beans.factory.annotation.Value; // @Value("${...}") property placeholder
 
 import org.springframework.stereotype.Service; // @Service annotation
 

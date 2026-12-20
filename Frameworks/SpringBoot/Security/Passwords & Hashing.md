@@ -8,6 +8,7 @@
 | One-Way? | ✓ yes, irreversible | ✗ no, can be decrypted          |
 | Use case | Passwords           | Sending sensitive data securely |
 | Example  | BCrypt              | HTTPS, AES                      |
+
 Hashing is **one-way on purpose**, we only need to verify not know the password.
 
 ## BCrypt
@@ -26,15 +27,16 @@ Same password -> different hashes b/c salt is different
 
 ## *My Code example* 
 In `UserProfileService.create()`:
-````java
+```java
 userProfile.setPassword(passwordEncoder.encode(userProfile.getPassword()));
 return userProfileRepository.save(userProfile);
-
+```
 
 `passwordEncoder.encode()` does all of the above — adds a random salt, runs it through BCrypt with cost factor 10, and returns something like:
 
+```
 $2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lh9i
-````
+```
 which gets saved in the DB (original password is gone)
 
 ---
@@ -82,9 +84,8 @@ whenever I say I need `PasswordEncoder`, hand me the same instance
 ---
 Injecting where I need it 
 In `UserProfileService` and `AuthService`, you declare it as a constructor parameter:
-java
 
-````java
+```java
 private final PasswordEncoder passwordEncoder;
 
 public AuthService(PasswordEncoder passwordEncoder, ...) {
@@ -105,4 +106,4 @@ pom.xml adds the library
 Spring injects it into any class that asks for PasswordEncoder
     ↓
 You call .encode() and .matches() on it
-````
+```

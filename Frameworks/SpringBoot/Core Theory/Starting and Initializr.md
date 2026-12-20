@@ -35,7 +35,7 @@ Add the @Lazy annotation to a given class
 Will turn tedious for a large number of classes if we want it all to be lazy
 
 In `application.properties` file we can do
-`spring.main.lazy-intialization=true`
+`spring.main.lazy-initialization=true`
 Makes all beans lazy, including controller 
 once access an rest endpoint, spring determines dependency and does the creation
 

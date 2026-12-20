@@ -12,7 +12,7 @@ Building a traditional Spring application means handling a lot yourself before y
 ## Spring Boot's Solution: Minimize Manual Configuration
 
 - **Auto-configuration** based on property files and the JAR classpath
-  - Example: if `spring-boot-starter-web` is on the classpath, Boot sets up [[Spring MVC]] and an embedded Tomcat for you.
+  - Example: if `spring-boot-starter-web` is on the classpath, Boot sets up Spring MVC and an embedded Tomcat for you.
   - You can still override the defaults in `application.properties` / `application.yml`.
 - **Helps resolve dependency conflicts** (Maven/Gradle)
   - "Starter" dependencies group related libraries, and Spring Boot manages compatible versions for you, so you usually don't specify version numbers.
@@ -28,7 +28,7 @@ Building a traditional Spring application means handling a lot yourself before y
 - **[[Spring Initializr]]** (start.spring.io) helps you start a Spring Boot project quickly: choose your build tool, Java version and dependencies, then download a ready-to-run project.
 
 > [!note]
-> Spring Boot *is* Spring. It doesn't replace the Spring Framework, it configures it for you. Under the hood it's still Spring Core, [[Dependency Injection]], [[Spring MVC]], etc.
+> Spring Boot *is* Spring. It doesn't replace the Spring Framework, it configures it for you. Under the hood it's still Spring Core, [[Dependency Injection]], Spring MVC, etc.
 
 
 Inversion of control (IoC) is the big idea of handing over the responsibility of creating and managing objects to an external system (Spring).
@@ -95,7 +95,7 @@ What happens:
 
 Marks an injection point and tells Spring: "fill this in with a matching bean from the container" (matched by type).
 
-With a single constructor it's unnecessary. Details: [[Autowired]]
+With a single constructor it's unnecessary. Details: [[@Autowired]]
 
 
 

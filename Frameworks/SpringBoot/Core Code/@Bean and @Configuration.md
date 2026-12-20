@@ -4,12 +4,13 @@ basically create 1 instance (bean), cache, and for dependency injections referen
 when writing a component you can also explicitly define the scope
 ```java
 @Component
-@Scope(ConfiguratbleBeanFactory.SCOPE_SINGLETON)
-public class CricketCoach impolements Coach {...}
+@Scope(ConfigurableBeanFactory.SCOPE_SINGLETON)
+public class CricketCoach implements Coach {...}
 ```
 
 Additional Spring Bean Scopes
-`@Scope(ConfiguratbleBeanFactory.SCOPE_[Insert])`
+`@Scope(ConfigurableBeanFactory.SCOPE_[Insert])`: only `SCOPE_SINGLETON` and `SCOPE_PROTOTYPE` exist on `ConfigurableBeanFactory`.
+Web scopes use `WebApplicationContext.SCOPE_REQUEST` / `SCOPE_SESSION` / `SCOPE_APPLICATION`, or the shortcuts `@RequestScope` / `@SessionScope` / `@ApplicationScope`. Any scope can also be given as a string, e.g. `@Scope("prototype")`, `@Scope("websocket")`.
 
 |Scope|Description|
 |---|---|

@@ -2,10 +2,10 @@ This class is created automatically by Spring Initializr
 
 ```java
 @SpringBootApplication //this annotation = this is a springboot app
-public class mycoolappApplication {
+public class MycoolappApplication {
 	public static void main(String[] args) {
-		SpriingApplication.run(MycoolappApplication.class, args); 
-		// SpriingApplication.run <= bootstrap the Spring Boot app
+		SpringApplication.run(MycoolappApplication.class, args); 
+		// SpringApplication.run <= bootstrap the Spring Boot app
 	}
 }
 ```
@@ -26,7 +26,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class WhateverYouNamedYourProject {
 	
 	public static void main(String[] args) {
-		SpringApplcation.run(WhateverYouNamedYourProject, args); 
+		SpringApplication.run(WhateverYouNamedYourProject.class, args); 
 		//bootstraps your Spring Boot application
 	}
 }

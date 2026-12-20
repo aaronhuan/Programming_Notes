@@ -160,8 +160,6 @@ Main filter chain (Spring Boot)
 
 ---
 
-Key correction from what I said before — **CORS is actually inside the Spring Security chain**, not before it. That's why you c
-
 ## *My Code example* 
 
 ```java

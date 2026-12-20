@@ -4,7 +4,11 @@ using @PostConstruct we can write custom initialization code once the bean has b
 we can do similar thing for destroy method using @PreDestroy
 
 ```java
-@component
+import jakarta.annotation.PostConstruct; // Spring Boot 3+: jakarta, not javax
+import jakarta.annotation.PreDestroy;
+import org.springframework.stereotype.Component;
+
+@Component
 public class CricketCoach implements Coach {
 	
 	public CricketCoach(){

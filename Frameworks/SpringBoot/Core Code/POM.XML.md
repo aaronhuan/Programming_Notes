@@ -18,8 +18,8 @@ used for uniquely identifying your project
 also may be referred as GAV
 Group ID, Artifiact ID< version ID
 ```
-<groupid></groupid>
-<artifactid></artifactid>
+<groupId></groupId>
+<artifactId></artifactId>
 <version></version>
 <packaging></packaging>
 <name></name>
@@ -32,7 +32,7 @@ Group ID, Artifiact ID< version ID
 How to find Dependency Coordinates/GAV
 
 1. Visit project page (spring.io, hibernate.org)
-2. visit https://centralsonatype.com (easiest/one-stop shop)
+2. visit https://central.sonatype.com (easiest/one-stop shop)
 
 
 Springboot Starters - a collection of Maven dependencies (Compatible versions)
@@ -43,10 +43,8 @@ e.g.
 
 at the bottom there's Spring Boot Maven plugin 
 used to package JAR or WAR archive file and can easily use plugin to easily run the application 
- <figure>
-  <img src="image 20261214162625.png" width="100%">
-  <figcaption>Note: red = Maven already installed</figcaption>
-</figure>
+![[image 20261214162625.png]]
+*Note: red = Maven already installed*
 
 
 
