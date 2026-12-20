@@ -1,7 +1,7 @@
 ---
 type: code
 ---
-When using Autowiring, you may have many @components/class implementing the same interface
+When using Autowiring, you may have many `@Component` classes implementing the same interface
 so to tell Spring which specific component to use, use @qualifier
 
 with ambiguity spring will give this error

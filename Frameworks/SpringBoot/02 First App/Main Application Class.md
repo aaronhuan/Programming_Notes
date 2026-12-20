@@ -23,7 +23,6 @@ public class MycoolappApplication {
 | `@EnableAutoConfiguration` | Enables Spring Boot's auto-configuration support                                         |
 | `@ComponentScan`           | Enables component scanning of the current package and recursively scans its sub-packages |
 | `@SpringBootConfiguration` (a specialized `@Configuration`) | Lets you register extra beans with `@Bean` or import other configuration classes         |
-|                            |                                                                                          |
 
 Component scanning details: [[Spring Beans & Component Scanning#Component Scanning]]
 

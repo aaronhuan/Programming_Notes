@@ -7,7 +7,7 @@ Browsers have a built in security rule - webpage can only make API requests to t
 **Origin**= protocol + domain + port:
 `https://myapp.com:3000  →  protocol: https, domain: myapp.com, port: 3000`
 
-i.e. 
+e.g. 
 React app is: `https://myapp.com`. 
 It can only call APIs at `https://myapp.com`. When trying to call 
 `https://api.myapp.com`
@@ -30,7 +30,8 @@ Access-Control-Allow-Headers: *
 ```
 browser reads these headers & decides whether to allow the response through to your app.
 
-** *note*  CROS is a **browser rule** -- it only applies to browsers. Mobile apps i.e. React Native apps aren't browsers- native apps can call any API freely with no CORS restriction.
+> [!note]
+> CORS is a **browser rule** -- it only applies to browsers. Mobile apps e.g. React Native apps aren't browsers- native apps can call any API freely with no CORS restriction.
 
 ## OPTIONS
 preflight `OPTIONS` - "cheap" way to ask for permission first before sending the request. 
@@ -45,7 +46,7 @@ You never manually send `OPTIONS`, the browser does it
 | Condition                     | Example                          |
 | ----------------------------- | -------------------------------- |
 | Method is not GET/POST/HEAD   | PUT, DELETE, PATCH               |
-| Content-Type is not standarad | `application/json`               |
+| Content-Type is not standard  | `application/json`               |
 | Custom headers present        | `Authorization`, any `X-` header |
 
 if the preflight `OPTIONS` request is blocked (e.g. rejected with a 401 by an auth rule), all the api requests above fail even if you allow methods like PUT, DELETE, PATCH.
@@ -63,7 +64,7 @@ Browser checks the response headers
 Either sends the real request OR blocks it
 ```
 
-what an options request look like:
+What an OPTIONS request looks like:
 ```
 OPTIONS /api/medications
 Origin: http://localhost:8081
@@ -71,7 +72,7 @@ Access-Control-Request-Method: POST
 Access-Control-Request-Headers: Authorization, Content-Type
 ```
 
-What server response look like:
+What the server's response looks like:
 ```
 HTTP/1.1 200 OK
 Access-Control-Allow-Origin: *

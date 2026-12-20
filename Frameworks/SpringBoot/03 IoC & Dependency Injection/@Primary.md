@@ -4,10 +4,10 @@ type: code
 Instead of specifying using @Qualifier
 you can specify that out of multiple implementation THIS component specifically is the primary implementation to use
 
-Which means you do not have to use @Qualifer annotation during injection 
-beause we know who the primary annotation is pointing at 
+Which means you do not have to use @Qualifier annotation during injection 
+because we know who the primary annotation is pointing at 
 
-one cavaet:
+one caveat:
 When using @primary, you can ONLY mark ONE as primary for multiple implementation
 
 
@@ -19,10 +19,10 @@ more than one 'primary' bean found among candidates
 [baseballCoach, cricketCoach, tennisCoach, trackCoach]
 ```
 
-When mixing primary and qualifier @Qualifer has high priority
+When mixing primary and qualifier @Qualifier has higher priority
 ![[Pasted image 20261220104806.png]]
 
-In general, reccommend using @Qualifier 
+In general, recommend using @Qualifier 
 - more specific
 - high priority
 

@@ -2,7 +2,7 @@
 type: mixed
 ---
 >Never store plain text passwords
->Hacker would know everyone's passwords, or worse to a persons email, bank, everything
+>Hacker would know everyone's passwords, or worse, access to a person's email, bank, everything
 
 ## Hashing & Encryption
 

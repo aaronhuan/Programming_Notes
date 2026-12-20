@@ -9,7 +9,7 @@ You can add custom code during bean initialization
 - calling custom business logic methods
 - Setting up handles to resources (db, sockets, file etc)
 
-you can add custom code during bean desctruction
+you can add custom code during bean destruction
 - calling custom business logic method
 - clean up handles to resources (db, sockets, files etc)
 
@@ -37,7 +37,7 @@ public class CricketCoach implements Coach {
 	
 	@PreDestroy
 	public void doMyCleanupStuff(){
-		System.out.println("in doMyCleanupStuff(): " + getClass().getSimpleName());
+		System.out.println("In doMyCleanupStuff(): " + getClass().getSimpleName());
 	}
 }
 ```

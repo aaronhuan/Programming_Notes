@@ -2,7 +2,7 @@
 type: mixed
 ---
 ## Filter 
-before any request reaches your controller, it passes through a series of filter. 
+before any request reaches your controller, it passes through a series of filters. 
 each filter can either:
 - pass the request through to the next filter
 - reject request & return a response immediately (e.g. 401 Unauthorized)
@@ -17,7 +17,7 @@ public interface Filter {
 ```
 parameters
 - `request` - incoming HTTP request object. Contains everything about the request: headers, body, URL, method etc.
-- `response` - outgoing HTTP response. Can write to this directly if reject the request early (e.gg.  send back to 401).
+- `response` - outgoing HTTP response. Can write to this directly if you reject the request early (e.g. send back a 401).
 - `filterChain` - **this is the object that represents the rest of the filters**. It's basically a reference to "everything that comes after me in the chain."
 
 
@@ -33,7 +33,7 @@ public interface FilterChain {
         throws IOException, ServletException;
 }
 ```
-You never manually call a filter yourself i.e. `Filter 2`
+You never manually call a filter yourself e.g. `Filter 2`
 Spring automatically calls `Filter 2` after `Filter 1` is finished
 
 -> `FilterChain` is ==not== made by the developer. Spring Boot registers your filters (`Filter` beans / `FilterRegistrationBean`s) with the servlet container (Tomcat); on each request the container builds the chain and **passes it in as a method argument** to `doFilter` (this is not dependency injection)
@@ -110,7 +110,7 @@ public class JwtFilter extends OncePerRequestFilter {
 }
 ```
 
-Two differences:
+Three differences:
 
 - `implements Filter` → `extends OncePerRequestFilter`
 - `doFilter` → `doFilterInternal`
@@ -131,7 +131,7 @@ There are actually 2 filter chains
 | Handles       | Everything               | Only security                               |
 | Lives         | Top level                | Inside main chain as one filter             |
 
-Custom Filters have 2 seperate paths depending on what they do:
+Custom Filters have 2 separate paths depending on what they do:
 1. General filters (logging, compression etc.) [[Spring Security Pipeline#Define order/chain of filters (generic)]]
 2. Security filters (JWT, API key etc.) <- separate dependency
 
@@ -142,6 +142,7 @@ Custom Filters have 2 seperate paths depending on what they do:
 ```
 
 ![[Pasted image 20260321140905.png]]
+
 ### Filter Order
 
 

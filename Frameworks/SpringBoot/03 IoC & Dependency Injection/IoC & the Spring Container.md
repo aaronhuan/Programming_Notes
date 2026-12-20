@@ -22,7 +22,8 @@ The Spring Container is essentially the manager responsible for implementing IoC
 - Stores/references and manages those objects.
 - Handles their dependencies.
 - Manages their lifecycle.
-	|~the central place Spring uses to keep track of the objects your application needs
+
+≈ the central place Spring uses to keep track of the objects your application needs
 
 
 Primary functions:

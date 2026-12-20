@@ -6,13 +6,13 @@ Springboot Version (always choose latest released, that is not SNAPSHOT)
 project metadata:
 Group
 Artifact (name of the project = Name)
-Name  (=Artifavt)
+Name  (=Artifact)
 Description
 Package name
 
 
 Dependencies:
-Spring Web = TomCat & Spring MVC
+Spring Web = Tomcat & Spring MVC
 
 
 

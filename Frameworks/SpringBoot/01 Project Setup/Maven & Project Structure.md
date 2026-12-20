@@ -15,9 +15,9 @@ is where you put the static items such as HTML files, CSS, JavaScript, images
 
 
 Maven Wrapper Files
-mvnw allows you to run a Maven proejct
+mvnw allows you to run a Maven project
 - no need to have Maven installed/present on your path
-- if incorrect vers of Maven on computer -> auto downloads correct version and runs Maven
+- if the wrong version of Maven is on computer -> auto downloads correct version and runs Maven
 
 ![[Pasted image 20261214161557.png]]
 ![[Pasted image 20261214161609.png]]

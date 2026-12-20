@@ -26,12 +26,13 @@ Content-Type: application/x-www-form-urlencoded  ← HTML form submit
 the last two (`multipart/form-data` and `x-www-form-urlencoded`), plus `text/plain`, are considered "standard" (CORS-safelisted) by browsers- what old HTML forms have always sent.
 anything else (including `application/json`) will trigger a preflight.
 
-** *note* Spring Boot's `spring-boot-starter-webmvc` has `Jackson` which automatically converts Java objects to JSON and sets `Content-Type: application/json` on responses
+> [!note]
+> Spring Boot's `spring-boot-starter-webmvc` has `Jackson` which automatically converts Java objects to JSON and sets `Content-Type: application/json` on responses
 
 ---
 ### `X-` headers
 A convention.
-`X-` prefix means "this is non-standard, made up by whoever build this":
+`X-` prefix means "this is non-standard, made up by whoever built it":
 ```
 X-API-KEY: abc123          ← custom API key header
 X-Request-ID: xyz789       ← custom request tracking

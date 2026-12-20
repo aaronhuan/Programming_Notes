@@ -4,7 +4,7 @@ type: mixed
 Beans
 A **Spring Bean** is simply an object (instance) that is created, configured, and managed by the Spring IoC Container.
 
-`@Component` marks the class as a candidate for being managed as a Spring Bean. Detect it during component scanning and register an instance in your container
+`@Component` marks the class as a candidate for being managed as a Spring Bean. Spring detects it during component scanning and registers an instance in your container
 ```java
 @Component
 public class Engine {
@@ -15,7 +15,7 @@ public class Engine {
 }
 ```
 
-_Note: Beans can also be registered using_ _`@Bean`_ _inside a configuration class._
+_Note: Beans can also be registered using `@Bean` inside a configuration class._
 
 ## Component Scanning
 Spring scans java classes for special annotations 

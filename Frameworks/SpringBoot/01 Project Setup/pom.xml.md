@@ -19,8 +19,8 @@ Project coordinates
 used for uniquely identifying your project
 
 also may be referred as GAV
-Group ID, Artifiact ID< version ID
-```
+Group ID, Artifact ID, Version ID
+```xml
 <groupId></groupId>
 <artifactId></artifactId>
 <version></version>
@@ -52,7 +52,7 @@ used to package JAR or WAR archive file and can easily use plugin to easily run 
 
 
 
-**`pom.xml` is build config, and Maven reads it.** It answers "how do I build this project?": which libraries to download, which Java version to compile for, and how to package the JAR. Once the JAR is built, Maven's job is done.
+- **`pom.xml` is build config, and Maven reads it.** It answers "how do I build this project?": which libraries to download, which Java version to compile for, and how to package the JAR. Once the JAR is built, Maven's job is done.
 - **`application.properties` is runtime config, and Spring reads it when the app starts.** It answers "how should the app behave while it runs?": which database to connect to, which port to use, and what JWT secret to use.
 
 

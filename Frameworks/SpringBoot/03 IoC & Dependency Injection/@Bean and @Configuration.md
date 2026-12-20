@@ -3,7 +3,7 @@ type: code
 ---
 `@Configuration` marks a class as a place where you define beans yourself, using `@Bean` methods, instead of letting Spring find them through `@Component` scanning.
 
-i.e.
+e.g.
 ```java
 @Configuration
 public class SportConfig {

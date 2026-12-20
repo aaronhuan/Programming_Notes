@@ -1,7 +1,7 @@
 ---
 type: theory
 ---
-By Default when aplplication starts, all beans are intialize 
+By default, when the application starts, all beans are initialized
 - @Component, etc...
 
 spring will create an instance of each and make them available
@@ -28,7 +28,7 @@ advantages:
 
 disadvantages:
 - if web related components like @RestController, not created until request
-- may no discover configuration issues until too late
+- may not discover configuration issues until too late
 - need to make sure enough memory for all beans once created
 
 

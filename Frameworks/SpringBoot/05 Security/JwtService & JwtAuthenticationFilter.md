@@ -36,18 +36,18 @@ import java.util.Date; //older java date time - jjwt requires Date
 
 @Service
 public class JwtService {
-    private final SecretKey key;
-    private final long expirationSeconds;
+    private final SecretKey key;
+    private final long expirationSeconds;
 
-    public JwtService(@Value("${jwt.secret}") String secret,
-                      @Value("${jwt.expiration-seconds:3600}") long expirationSeconds) {
-        if (secret == null || secret.isBlank() || secret.length() < 32) {
-            throw new IllegalStateException("jwt.secret must be at least 32 characters");
-        }
+    public JwtService(@Value("${jwt.secret}") String secret,
+                      @Value("${jwt.expiration-seconds:3600}") long expirationSeconds) {
+        if (secret == null || secret.isBlank() || secret.length() < 32) {
+            throw new IllegalStateException("jwt.secret must be at least 32 characters");
+        }
 
-        this.key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
-        this.expirationSeconds = expirationSeconds;
-    }
+        this.key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
+        this.expirationSeconds = expirationSeconds;
+    }
 
   /*
   "parse" = analyze 
@@ -55,34 +55,34 @@ public class JwtService {
 	2. add the secret signing key to the object 
 	3. build the object
 	4. "parse" the JWS token with the object
-	   ^* split token into 3 parts  
-		* verifies signature is correct given the other 2 parts + key -> throws if not  
-		* checks exp & throws  
+	   ^* split token into 3 parts  
+		* verifies signature is correct given the other 2 parts + key -> throws if not  
+		* checks exp & throws  
 		* returns Jws<Claims> if everything passes 
   */
-    public Jws<Claims> parseToken(String token) {
-        return Jwts.parser()
-            .verifyWith(key)
-            .build()
-            .parseSignedClaims(token);
-    }
+    public Jws<Claims> parseToken(String token) {
+        return Jwts.parser()
+            .verifyWith(key)
+            .build()
+            .parseSignedClaims(token);
+    }
 
   
-    public String extractSubject(String token) {
-        return parseToken(token).getPayload().getSubject();
-    }
+    public String extractSubject(String token) {
+        return parseToken(token).getPayload().getSubject();
+    }
 
   
-    public String generateToken(String subject) {
-        Instant now = Instant.now();
-        Instant expiresAt = now.plusSeconds(expirationSeconds);
-        return Jwts.builder()
-            .subject(subject)
-            .issuedAt(Date.from(now))
-            .expiration(Date.from(expiresAt))
-            .signWith(key)
-            .compact();
-    }
+    public String generateToken(String subject) {
+        Instant now = Instant.now();
+        Instant expiresAt = now.plusSeconds(expirationSeconds);
+        return Jwts.builder()
+            .subject(subject)
+            .issuedAt(Date.from(now))
+            .expiration(Date.from(expiresAt))
+            .signWith(key)
+            .compact();
+    }
 }
 ```
 
@@ -132,65 +132,65 @@ import java.util.Collections;
   
 
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
-    private final JwtService jwtService;
+    private final JwtService jwtService;
 
 	//inject jwtService
-    public JwtAuthenticationFilter(JwtService jwtService) {
-        this.jwtService = jwtService;
-    }
+    public JwtAuthenticationFilter(JwtService jwtService) {
+        this.jwtService = jwtService;
+    }
 
 	//Override the doFilterInternal (OncePerRequestFilter version of doFilter )
-    @Override
-    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
+    @Override
+    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
 
-        throws ServletException, IOException {
-        //request & response already HttpServlets so no need to typecast 
-  
-		//get the header (metadata)      
-        String authHeader = request.getHeader(HttpHeaders.AUTHORIZATION);
-  
+        throws ServletException, IOException {
+        //request & response already HttpServlets so no need to typecast 
+  
+		//get the header (metadata)      
+        String authHeader = request.getHeader(HttpHeaders.AUTHORIZATION);
+  
 		// no header/no jwt -> skip
-        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
-            filterChain.doFilter(request, response);
-            return;
-        }
+        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+            filterChain.doFilter(request, response);
+            return;
+        }
 		
 		//has header & starts with Bearer = jwt 
-        String token = authHeader.substring(7).trim();
-        //remove the "Bearer " part so only left with actual jwt
+        String token = authHeader.substring(7).trim();
+        //remove the "Bearer " part so only left with actual jwt
 
-        if (token.isEmpty()) { //empty -> skip
-            filterChain.doFilter(request, response); //pass it to the next filter
-            return;
-        }
+        if (token.isEmpty()) { //empty -> skip
+            filterChain.doFilter(request, response); //pass it to the next filter
+            return;
+        }
 
-        try {
-	        //if there is no one authenticated already
-            if (SecurityContextHolder.getContext().getAuthentication() == null) {
-                String subject = jwtService.extractSubject(token); //get the user
-                if (subject != null && !subject.isBlank()) { // if the subject is valid
-	                //set the subject
-                    UsernamePasswordAuthenticationToken authentication =
-                        new UsernamePasswordAuthenticationToken(subject, null, Collections.emptyList());
-                    authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+        try {
+	        //if there is no one authenticated already
+            if (SecurityContextHolder.getContext().getAuthentication() == null) {
+                String subject = jwtService.extractSubject(token); //get the user
+                if (subject != null && !subject.isBlank()) { // if the subject is valid
+	                //set the subject
+                    UsernamePasswordAuthenticationToken authentication =
+                        new UsernamePasswordAuthenticationToken(subject, null, Collections.emptyList());
+                    authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
 
-              SecurityContextHolder.getContext().setAuthentication(authentication);
+              SecurityContextHolder.getContext().setAuthentication(authentication);
 
-                }
-            }
-        } catch (JwtException ex) {
-            SecurityContextHolder.clearContext();
-        }
-        
-        
-        filterChain.doFilter(request, response);
-    }
+                }
+            }
+        } catch (JwtException ex) {
+            SecurityContextHolder.clearContext();
+        }
+        
+        
+        filterChain.doFilter(request, response);
+    }
 }
 ```
 no `@Service` b/c it gets manually instantiated and registered in the securityconfig
 
 Why do we pass it to the next filter instead of rejecting the request if there is no JWT token/malformed?
-this filter isn't meant to reject, just to note the user. Also not all requests need authentication via JWT (i.e. signup/login)
+this filter isn't meant to reject, just to note the user. Also not all requests need authentication via JWT (e.g. signup/login)
 
 
 ##### `UsernamePasswordAuthenticationToken`
@@ -233,11 +233,9 @@ details
 
 `WebAuthenticationDetailsSource().buildDetails(request)` just reaches into the raw HTTP request and pulls out the IP and session ID, then packages them into a `WebAuthenticationDetails` object.
 Useful for:
-```
 - **Audit logging** — "user123 logged in from IP 192.168.1.1"
 - **Security monitoring** — detecting suspicious IP changes mid-session
 - **Debugging** — tracing exactly where a request came from
-```
 
 
 ---

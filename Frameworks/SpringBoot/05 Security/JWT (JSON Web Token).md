@@ -21,7 +21,7 @@ HTTP is **stateless**- every request is independent, the server remembers nothin
 JWT is stateless, token itself contains all necessary information. 
 
 ---
-JWT looks like a long string with 3 parts seperated by dots 
+JWT looks like a long string with 3 parts separated by dots 
 ```
 eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjMiLCJpYXQiOjE3MDAwMDAwMDB9.abc123signature
       ↑ Header              ↑ Payload                                  ↑ Signature
@@ -82,7 +82,7 @@ The signature won't match anymore. The server rejects it, since the Signature is
 the **payload** of the token. Essentially a `Map` contains fields like `sub`(subject/user ID), `iat` (issued at), `exp` (expiration), and any custom fields you add.
 
 ### JWS 
-**JSON Web Signature**. It's a JWT that has be *signed*, meaning it wraps the claims together with a verified signature. `Jws<Claims>` = "a signed token whose payload is a Claims object".
+**JSON Web Signature**. It's a JWT that has been *signed*, meaning it wraps the claims together with a verified signature. `Jws<Claims>` = "a signed token whose payload is a Claims object".
 
 `parseSignedClaims()` (which returns `Jws<Claims>`) forces signature verification and rejects anything unsigned
 
@@ -201,7 +201,7 @@ const response = await fetch('http://localhost:4000/api/medications', {
 });
 ```
 
-on Spring Boot side `JwtAuthenticationFilter` intercepts every requests and reads it 
+on Spring Boot side `JwtAuthenticationFilter` intercepts every request and reads it 
 
 ```java
 String authHeader = request.getHeader("Authorization");
