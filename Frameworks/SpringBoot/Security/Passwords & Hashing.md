@@ -12,7 +12,7 @@
 Hashing is **one-way on purpose**, we only need to verify not know the password.
 
 ## BCrypt
-A basic hash function like MD5 is deterministic
+A basic hash function like MD5 is fast, unsalted and deterministic
 Same input = Same output
 -> Dangerous b/c hackers use **rainbow tables** (pre-computed list of common passwords & their hashes)
 

@@ -5,13 +5,13 @@ Browsers have a built in security rule - webpage can only make API requests to t
 `https://myapp.com:3000  →  protocol: https, domain: myapp.com, port: 3000`
 
 i.e. 
-React app is: `https:myapp.com`. 
-It can only call APIs at `https:myapp.com`. When trying to call 
+React app is: `https://myapp.com`. 
+It can only call APIs at `https://myapp.com`. When trying to call 
 `https://api.myapp.com`
 or
 `http://localhost:4000`
 
-the browser blocks it.
+the browser blocks it. For simple requests the browser still **sends** the request, but stops your JavaScript from **reading** the response unless the server allows that origin. Only preflighted requests (see `OPTIONS` below) are stopped before they reach the server.
 
 ## CORS
 Cross-Origin Resource Sharing - not security threat itself, but mechanism that relaxes the same-origin policy in a controlled way.
@@ -36,7 +36,7 @@ The server responds to `OPTIONS` without doing anything.
 If allowed, browser sends the real request.
 if not allowed, the browser blocks it before any data changes 
 
-`OPTIONS` is mainly for requests that have **side effects** (actually changing data)
+`OPTIONS` preflight is sent for requests that aren't "simple", i.e. when any condition in the table below applies. It's not based on side effects: a simple POST (e.g. a form submit) changes data *without* a preflight.
 You never manually send `OPTIONS`, the browser does it
 
 | Condition                     | Example                          |
@@ -45,7 +45,8 @@ You never manually send `OPTIONS`, the browser does it
 | Content-Type is not standarad | `application/json`               |
 | Custom headers present        | `Authorization`, any `X-` header |
 
-not allowing `OPTIONS` will cause all the api requests above to fail even if you allow methods like PUT, DELETE, PATCH.
+if the preflight `OPTIONS` request is blocked (e.g. rejected with a 401 by an auth rule), all the api requests above fail even if you allow methods like PUT, DELETE, PATCH.
+With `.cors(...)` enabled in Spring Security, `CorsFilter` answers the preflight itself, before authentication runs, so the preflight never reaches your controller. Spring checks `allowedMethods` against the method in `Access-Control-Request-Method` (the real request's method), not against `OPTIONS`.
 
 ```
 User triggers an action in your app (e.g. taps "Add Medication")
@@ -98,10 +99,10 @@ Content-Type: application/xml         ← XML body
 Content-Type: multipart/form-data     ← file upload
 Content-Type: application/x-www-form-urlencoded  ← HTML form submit
 ```
-the last two (`multipart/form-data` and `x-www-form-urlencoded`) are considered "standard" by browsers- what old HTML forms have always sent.
-anything else will trigger a preflight.
+the last two (`multipart/form-data` and `x-www-form-urlencoded`), plus `text/plain`, are considered "standard" (CORS-safelisted) by browsers- what old HTML forms have always sent.
+anything else (including `application/json`) will trigger a preflight.
 
-** *note* Spring Boot's `spring-boot-starter-web` has `Jackson` which automatically converts Java objects to JSON and sets `Content-Type: application/json` on responses
+** *note* Spring Boot's `spring-boot-starter-webmvc` has `Jackson` which automatically converts Java objects to JSON and sets `Content-Type: application/json` on responses
 
 ---
 ### `X-` headers
@@ -112,7 +113,7 @@ X-API-KEY: abc123          ← custom API key header
 X-Request-ID: xyz789       ← custom request tracking
 X-Custom-Header: whatever  ← anything you make up
 ```
-any header starting with `X-` triggers preflight
+any non-safelisted header triggers preflight, whether it starts with `X-` or not (e.g. `Authorization`). The `X-` prefix is an old convention and is officially discouraged (RFC 6648).
 
 
 ## CORS Configuration Code Example
@@ -123,7 +124,7 @@ any header starting with `X-` triggers preflight
 public CorsConfigurationSource corsConfigurationSource() {
     CorsConfiguration config = new CorsConfiguration();
     config.setAllowedOrigins(List.of("*"));           // any origin allowed
-    config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS")); // OPTIONS for preflight
+    config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS")); // listing OPTIONS is harmless but not required (see OPTIONS above)
     config.setAllowedHeaders(List.of("*"));           // any header allowed (including Authorization)
 
     UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
@@ -132,6 +133,9 @@ public CorsConfigurationSource corsConfigurationSource() {
 }
 
 ```
+
+> [!warning] `*` origins
+> `setAllowedOrigins(List.of("*"))` is fine for development. It can't be combined with `setAllowCredentials(true)`; for that, use `setAllowedOriginPatterns`. In production, list your real origins.
 
 set the CORS into the security chain
 ```java

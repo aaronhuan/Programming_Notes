@@ -26,7 +26,7 @@ Group ID, Artifiact ID< version ID
 ```
 
 ![[Pasted image 20261213234239.png]]
-**Note- Version is optional, but is reccomended to make project repeatable (devops)
+**Note:** your project's own `<version>` is required (unless inherited from a parent POM). For **dependencies**, the version is optional when a parent/BOM manages it (e.g. `spring-boot-starter-parent`); otherwise it's recommended, to make the project repeatable (devops)
 
 
 How to find Dependency Coordinates/GAV
@@ -69,7 +69,7 @@ the whole configuration file for a Maven project. Maven reads it to know how to 
 
 **Core**
 
-- `spring-boot-starter-web`: for building REST APIs. Includes Spring MVC, Jackson for JSON and an embedded Tomcat server.
+- `spring-boot-starter-webmvc`: for building REST APIs. Includes Spring MVC, Jackson for JSON and an embedded Tomcat server.
 - `spring-boot-starter-validation`: lets you check request data with annotations like `@NotNull`, `@Email` and `@Size`.
 
 **Database**

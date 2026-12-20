@@ -33,8 +33,7 @@ public interface FilterChain {
 You never manually call a filter yourself i.e. `Filter 2`
 Spring automatically calls `Filter 2` after `Filter 1` is finished
 
--> `FilterChain` is ==not== made by developer by Spring from
-`FilterRegistrationBean` s and is injected into Filter parameters
+-> `FilterChain` is ==not== made by the developer. Spring Boot registers your filters (`Filter` beans / `FilterRegistrationBean`s) with the servlet container (Tomcat); on each request the container builds the chain and **passes it in as a method argument** to `doFilter` (this is not dependency injection)
 
 *so you just use `FilterChain` and `FilterChain.doFilter(request, response)`*
 
@@ -61,6 +60,10 @@ public FilterRegistrationBean<LoggingFilter> loggingFilter() {
 
 Lower number = runs first. Spring reads and builds the chain in that order automatically.
 
+> [!warning] Don't register the same filter twice
+> Spring Boot automatically registers every `Filter` **bean** (e.g. a `@Component` filter) in the main chain. If `ApiKeyFilter` is also a `@Component`, `new ApiKeyFilter()` above creates a *second* instance and the filter is registered twice. Either drop `@Component` and use `new`, or inject the bean as in the code example below.
+> This is also why `JwtAuthenticationFilter` is **not** a `@Component`: as a bean it would also be auto-registered in the main chain, outside Spring Security.
+
 ### OncePerRequestFilter
 In some scenarios a regular `Filter` can run **more than once** on the same request. For example Spring's error handling internally forwards the request again which can trigger filters a second time.
 
@@ -75,7 +78,7 @@ Something causes an internal forward
 JwtFilter runs AGAIN on the same request → unnecessary, wasteful, potentially buggy
 ```
 
-`OncePerRequestFilter` guarantees your filter runs ==exactly once== per request
+`OncePerRequestFilter` guarantees your filter runs ==at most once== per request
 
 What it looks like vs regular `Filter`:
 Regular `Filter`:
@@ -114,13 +117,13 @@ Two differences:
 --- 
 ### Filter Chains
 There are actually 2 filter chains 
-1. Main servlet filter chain - general Spring filters, registered via `FilterRegistrationBean`, handles everything
-2. Spring Security filter chain - lives ==inside== `SpringSecurityFilterChain`, only handles security
+1. Main servlet filter chain - run by the servlet container (Tomcat); Spring Boot registers general filters into it (via `FilterRegistrationBean` or `Filter` beans), handles everything
+2. Spring Security filter chain - lives ==inside== one filter of the main chain: a `DelegatingFilterProxy` named `springSecurityFilterChain`, which hands off to Spring Security's `FilterChainProxy` / `SecurityFilterChain`. Only handles security
 
 
 |               | Main Chain               | Spring Security Chain                       |
 | ------------- | ------------------------ | ------------------------------------------- |
-| Managed by    | Spring Boot              | Spring Security                             |
+| Managed by    | Servlet container (filters registered by Spring Boot) | Spring Security                             |
 | Register with | `FilterRegistrationBean` | `addFilterBefore/After` in `SecurityConfig` |
 | Handles       | Everything               | Only security                               |
 | Lives         | Top level                | Inside main chain as one filter             |
@@ -142,7 +145,7 @@ Custom Filters have 2 seperate paths depending on what they do:
 ```
 Request from internet
         ↓
-Main filter chain (Spring Boot)
+Main filter chain (servlet container)
   ├── CharacterEncodingFilter
   ├── FormContentFilter
   ├── your LoggingFilter (if you added one via FilterRegistrationBean)

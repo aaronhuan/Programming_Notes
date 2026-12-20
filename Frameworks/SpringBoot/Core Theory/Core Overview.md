@@ -12,11 +12,11 @@ Building a traditional Spring application means handling a lot yourself before y
 ## Spring Boot's Solution: Minimize Manual Configuration
 
 - **Auto-configuration** based on property files and the JAR classpath
-  - Example: if `spring-boot-starter-web` is on the classpath, Boot sets up Spring MVC and an embedded Tomcat for you.
+  - Example: if `spring-boot-starter-webmvc` is on the classpath, Boot sets up Spring MVC and an embedded Tomcat for you.
   - You can still override the defaults in `application.properties` / `application.yml`.
 - **Helps resolve dependency conflicts** (Maven/Gradle)
   - "Starter" dependencies group related libraries, and Spring Boot manages compatible versions for you, so you usually don't specify version numbers.
-  - Auto grabs + downloads JAR files and compiles during runtime
+  - The build tool (Maven/Gradle) grabs + downloads the JAR files at build time (nothing is downloaded or compiled at runtime)
 - **Provides an embedded HTTP server** (Tomcat, Jetty, ...)
   - The project can run standalone because the server is packaged inside the app:
 ```bash

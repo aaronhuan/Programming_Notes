@@ -18,6 +18,7 @@ mvnw allows you to run a Maven proejct
 
 ![[Pasted image 20261214161557.png]]
 ![[Pasted image 20261214161609.png]]
+*Note: on Linux/Mac the file is just `mvnw` (no `.sh`), see the folder screenshot above.*
 
-If you already have Maven installed previously -> you can ignore/delete the mvnw files
+If you already have Maven installed previously -> you can ignore the mvnw files (but keep them in the project: they pin the Maven version for teammates and CI)
 just use Maven as you normally would e.g. `mvn clean compile test`

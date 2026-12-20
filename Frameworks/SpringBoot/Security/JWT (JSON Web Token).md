@@ -24,7 +24,7 @@ eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjMiLCJpYXQiOjE3MDAwMDAwMDB9.abc123signature
       ↑ Header              ↑ Payload                                  ↑ Signature
 ```
 
-Each part is just **Base64 encoded** (not encrypted, just encoded — anyone can decode it):
+Each part is just **Base64URL encoded** (not encrypted, just encoded — anyone can decode it):
 
 **Header** — metadata about the token:
 
@@ -52,8 +52,8 @@ Each part is just **Base64 encoded** (not encrypted, just encoded — anyone can
 
 
 **Signature** — this is the important part:
-```json
-HMAC_SHA256(header + "." + payload, secretKey)
+```text
+HMAC_SHA256(base64url(header) + "." + base64url(payload), secretKey)
 ```
 
 The server takes the header + payload and runs it through a **hashing** algorithm using a **secret key only the server knows**. This produces the signature. 
@@ -81,7 +81,7 @@ the **payload** of the token. Essentially a `Map` contains fields like `sub`(sub
 ### JWS 
 **JSON Web Signature**. It's a JWT that has be *signed*, meaning it wraps the claims together with a verified signature. `Jws<Claims>` = "a signed token whose payload is a Claims object".
 
-`Jws<Claims>` to force signature verification and reject anything unsigned
+`parseSignedClaims()` (which returns `Jws<Claims>`) forces signature verification and rejects anything unsigned
 
 ## Dependencies / Setup
 
@@ -90,19 +90,24 @@ the **payload** of the token. Essentially a `Map` contains fields like `sub`(sub
 <dependency>
     <groupId>io.jsonwebtoken</groupId>
     <artifactId>jjwt-api</artifactId>
-    <version>0.11.5</version>
+    <version>0.13.0</version>
 </dependency>
 <dependency>
     <groupId>io.jsonwebtoken</groupId>
     <artifactId>jjwt-impl</artifactId>
-    <version>0.11.5</version>
+    <version>0.13.0</version>
+    <scope>runtime</scope>
 </dependency>
 <dependency>
     <groupId>io.jsonwebtoken</groupId>
     <artifactId>jjwt-jackson</artifactId>
-    <version>0.11.5</version>
+    <version>0.13.0</version>
+    <scope>runtime</scope>
 </dependency>
 ```
+
+> [!note] jjwt version
+> The code in these notes uses the **jjwt 0.12+ API** (0.13.0 is the latest release). In 0.11.x the names were different: `parserBuilder()` → `parser()`, `setSigningKey()` → `verifyWith()`, `parseClaimsJws()` → `parseSignedClaims()`, `getBody()` → `getPayload()`, `setSubject()/setIssuedAt()/setExpiration()` → `subject()/issuedAt()/expiration()`. If a project still uses 0.11.5, the old names apply.
 
 No `@Bean` needed for JWT — `JwtService` is a `@Service` which Spring manages directly, and the key is built inside the constructor.
 
@@ -152,15 +157,15 @@ aforementioned [[JWT (JSON Web Token)#*My Code examples*]]
 ```java
 // this is the full method
 public Jws<Claims> parseToken(String token) {
-    return Jwts.parserBuilder()
-        .setSigningKey(key)        // validates signature
+    return Jwts.parser()
+        .verifyWith(key)           // validates signature
         .build()
-        .parseClaimsJws(token);    // checks expiration too
+        .parseSignedClaims(token); // checks expiration too
 }
 
 // this just calls the above
 public String extractSubject(String token) {
-    return parseToken(token).getBody().getSubject();
+    return parseToken(token).getPayload().getSubject();
 }
 ```
 
@@ -174,7 +179,7 @@ extractSubject(token)
     ↓ calls
 parseToken(token)         ← validation happens here
     ↓ if valid
-.getBody().getSubject()   ← returns userId
+.getPayload().getSubject() ← returns userId
 ```
 
 
@@ -216,7 +221,7 @@ import io.jsonwebtoken.Claims; // Claims type (payload object)
 
 import io.jsonwebtoken.Jws; // Jws<Claims> wrapper type
 
-import io.jsonwebtoken.Jwts; // main utility class (parserBuilder() and builder())
+import io.jsonwebtoken.Jwts; // main utility class (parser() and builder())
 
 import io.jsonwebtoken.security.Keys; //utility to convert string secret into SecretKey object
 
@@ -254,7 +259,7 @@ public class JwtService {
 
   /*
   "parse" = analyze 
-	1. create Jws parserbuilder object 
+	1. create Jws parser builder object 
 	2. add the secret signing key to the object 
 	3. build the object
 	4. "parse" the JWS token with the object
@@ -264,15 +269,15 @@ public class JwtService {
 		* returns Jws<Claims> if everything passes 
   */
     public Jws<Claims> parseToken(String token) {
-        return Jwts.parserBuilder()
-            .setSigningKey(key)
+        return Jwts.parser()
+            .verifyWith(key)
             .build()
-            .parseClaimsJws(token);
+            .parseSignedClaims(token);
     }
 
   
     public String extractSubject(String token) {
-        return parseToken(token).getBody().getSubject();
+        return parseToken(token).getPayload().getSubject();
     }
 
   
@@ -280,9 +285,9 @@ public class JwtService {
         Instant now = Instant.now();
         Instant expiresAt = now.plusSeconds(expirationSeconds);
         return Jwts.builder()
-            .setSubject(subject)
-            .setIssuedAt(Date.from(now))
-            .setExpiration(Date.from(expiresAt))
+            .subject(subject)
+            .issuedAt(Date.from(now))
+            .expiration(Date.from(expiresAt))
             .signWith(key)
             .compact();
     }
@@ -293,11 +298,11 @@ Once you have `Jws<Claims>` you can pull out any data from claims (shown in `ext
 ```java
 Jws<Claims> parsed = parseToken(token);
 
-parsed.getBody().getSubject();           // "user123" - the user ID
-parsed.getBody().getExpiration();        // Date object of when it expires
-parsed.getBody().getIssuedAt();          // Date object of when it was created
-parsed.getBody().get("email");           // any custom field you added
-parsed.getBody().get("role");            // e.g. "ADMIN"
+parsed.getPayload().getSubject();           // "user123" - the user ID
+parsed.getPayload().getExpiration();        // Date object of when it expires
+parsed.getPayload().getIssuedAt();          // Date object of when it was created
+parsed.getPayload().get("email");           // any custom field you added
+parsed.getPayload().get("role");            // e.g. "ADMIN"
 ```
 
 
