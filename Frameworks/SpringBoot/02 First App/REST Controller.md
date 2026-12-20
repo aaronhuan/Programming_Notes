@@ -1,3 +1,6 @@
+---
+type: code
+---
 ```java
 @RestController  // <= Set up rest Controller
 public class FunRestController {
@@ -10,3 +13,7 @@ public class FunRestController {
 }
 
 ```
+
+
+---
+**Prev:** [[Main Application Class]] · **Up:** [[SpringBoot Overview]] · **Next:** [[Application Properties]]

@@ -1,23 +1,6 @@
-Springboot Version (always choose latest released, that is not SNAPSHOT)
-
-project metadata:
-Group
-Artifact (name of the project = Name)
-Name  (=Artifavt)
-Description
-Package name
-
-
-Dependencies:
-Spring Web = TomCat & Spring MVC
-
-
-
-Spring "Projects" = any additional Spring modules built-on top of the core Spring Framework
-!!! only use what you need
-can find in spring.io/projects
-
-
+---
+type: theory
+---
 By Default when aplplication starts, all beans are intialize 
 - @Component, etc...
 
@@ -51,3 +34,8 @@ disadvantages:
 
 !!! by default Lazy is disabled
 avoid premature optimization
+
+
+---
+**Prev:** [[Bean Lifecycle (@PostConstruct & @PreDestroy)]] · **Up:** [[SpringBoot Overview]] · **Next:** [[HTTP Headers & Methods]]
+**Related:** [[Bean Lifecycle (@PostConstruct & @PreDestroy)]]

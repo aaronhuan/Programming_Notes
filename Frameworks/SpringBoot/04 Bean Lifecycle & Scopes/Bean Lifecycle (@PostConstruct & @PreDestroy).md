@@ -1,3 +1,18 @@
+---
+type: mixed
+---
+Bean Lifecycle
+![[Pasted image 20261220122930.png]]
+
+You can add custom code during bean initialization
+
+- calling custom business logic methods
+- Setting up handles to resources (db, sockets, file etc)
+
+you can add custom code during bean desctruction
+- calling custom business logic method
+- clean up handles to resources (db, sockets, files etc)
+
 using @PostConstruct we can write custom initialization code once the bean has been constructed
 
 
@@ -29,3 +44,8 @@ public class CricketCoach implements Coach {
 
 **Note** **For "prototype" scoped beans, Spring does not call the destroy method. Gasp!**
 _The client code must clean up prototype-scoped objects and release expensive resources that the prototype bean(s) are holding._
+
+
+---
+**Prev:** [[Bean Scopes]] · **Up:** [[SpringBoot Overview]] · **Next:** [[Lazy Initialization]]
+**Related:** [[Bean Scopes]] · [[Lazy Initialization]]

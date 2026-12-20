@@ -1,3 +1,6 @@
+---
+type: code
+---
 Instead of specifying using @Qualifier
 you can specify that out of multiple implementation THIS component specifically is the primary implementation to use
 
@@ -22,3 +25,8 @@ When mixing primary and qualifier @Qualifer has high priority
 In general, reccommend using @Qualifier 
 - more specific
 - high priority
+
+
+---
+**Prev:** [[@Qualifier]] · **Up:** [[SpringBoot Overview]] · **Next:** [[@Bean and @Configuration]]
+**Related:** [[@Autowired]] · [[@Qualifier]]

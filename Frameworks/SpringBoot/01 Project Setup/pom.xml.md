@@ -1,6 +1,9 @@
+---
+type: mixed
+---
 Project Object Model file: POM file
 
-Configuration file for your project (~ "shopping list" for Maven)
+Configuration file for your project (~ "shopping list" for Maven). Maven reads it to know how to build your app.
 
 
 **pom.xml** includes info that you entered at Spring Initializr (Project metadata)
@@ -54,8 +57,7 @@ used to package JAR or WAR archive file and can easily use plugin to easily run 
 
 
 
-Project Object Model
-the whole configuration file for a Maven project. Maven reads it to know how to build your app.
+Main parts of the POM:
 
 - **Project identity:** `groupId`, `artifactId` and `version`, which together uniquely name your project.
 - **Dependencies:** the libraries your code needs. Maven downloads them, plus everything _they_ depend on (transitive dependencies).
@@ -64,39 +66,6 @@ the whole configuration file for a Maven project. Maven reads it to know how to 
 - **Properties:** settings like the Java version (`<java.version>21</java.version>`).
 
 
-
-### Common Spring Boot backend dependencies
-
-**Core**
-
-- `spring-boot-starter-webmvc`: for building REST APIs. Includes Spring MVC, Jackson for JSON and an embedded Tomcat server.
-- `spring-boot-starter-validation`: lets you check request data with annotations like `@NotNull`, `@Email` and `@Size`.
-
-**Database**
-
-- `spring-boot-starter-data-jpa`: JPA/Hibernate, so you can work with database tables as Java objects and write repository interfaces.
-- A database driver: `postgresql`, `mysql-connector-j`, or `h2` (an in-memory database that's handy for development and tests).
-- `flyway-core` or `liquibase-core`: version-controlled database schema changes (migrations).
-
-**Security**
-
-- `spring-boot-starter-security`: authentication and authorization.
-- `spring-boot-starter-oauth2-resource-server`: for checking JWT tokens. Some projects use the `jjwt` library instead.
-
-**Productivity**
-
-- `lombok`: removes boilerplate like getters, setters and constructors (`@Data`, `@Builder`).
-- `spring-boot-devtools`: restarts the app automatically while you develop.
-- `mapstruct`: maps between entities and DTOs.
-
-**Operations and docs**
-
-- `spring-boot-starter-actuator`: health checks and metrics endpoints (`/actuator/health`).
-- `springdoc-openapi-starter-webmvc-ui`: generates Swagger UI documentation for your API automatically.
-
-**Testing**
-
-- `spring-boot-starter-test`: comes with JUnit 5, Mockito, AssertJ and Spring's testing tools.
-- `testcontainers`: runs real databases in Docker for integration tests.
-
-**Other common ones, depending on the project:** `spring-boot-starter-data-redis` (caching), `spring-kafka` or `spring-boot-starter-amqp` (messaging), `spring-boot-starter-mail`, and `spring-boot-starter-webflux` (reactive or non-blocking apps).
+---
+**Prev:** [[Maven & Project Structure]] · **Up:** [[SpringBoot Overview]] · **Next:** [[Common Starters & Dependencies]]
+**Related:** [[Why Spring Boot]] · [[Maven & Project Structure]] · [[Common Starters & Dependencies]] · [[Spring Initializr]] · [[Application Properties]]

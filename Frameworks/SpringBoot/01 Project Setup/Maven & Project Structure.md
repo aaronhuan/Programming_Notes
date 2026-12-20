@@ -1,3 +1,6 @@
+---
+type: theory
+---
 ![[Pasted image 20261213232622.png]]
 Maven = Project Management tool
 
@@ -22,3 +25,8 @@ mvnw allows you to run a Maven proejct
 
 If you already have Maven installed previously -> you can ignore the mvnw files (but keep them in the project: they pin the Maven version for teammates and CI)
 just use Maven as you normally would e.g. `mvn clean compile test`
+
+
+---
+**Prev:** [[Why Spring Boot]] · **Up:** [[SpringBoot Overview]] · **Next:** [[pom.xml]]
+**Related:** [[Why Spring Boot]] · [[pom.xml]]

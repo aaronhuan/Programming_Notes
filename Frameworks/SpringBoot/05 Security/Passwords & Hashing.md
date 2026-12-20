@@ -1,3 +1,6 @@
+---
+type: mixed
+---
 >Never store plain text passwords
 >Hacker would know everyone's passwords, or worse to a persons email, bank, everything
 
@@ -77,7 +80,7 @@ public PasswordEncoder passwordEncoder() {
     return new BCryptPasswordEncoder();
 }
 ```
-What is a bean?
+What is a bean? (see [[@Bean and @Configuration]])
 `@Bean` -> Spring create one instance of this object and manage it for me
 whenever I say I need `PasswordEncoder`, hand me the same instance
 
@@ -93,7 +96,7 @@ public AuthService(PasswordEncoder passwordEncoder, ...) {
 }
 ```
 
-Spring sees `PasswordEncoder` in the constructor, looks up its beans, finds the `BCryptPasswordEncoder` you defined, and injects it automatically. This is called **dependency injection**.
+Spring sees `PasswordEncoder` in the constructor, looks up its beans, finds the `BCryptPasswordEncoder` you defined, and injects it automatically. This is called **dependency injection** (see [[Dependency Injection]]).
 
 ---
 
@@ -107,3 +110,8 @@ Spring injects it into any class that asks for PasswordEncoder
     ↓
 You call .encode() and .matches() on it
 ```
+
+
+---
+**Prev:** [[HTTP Headers & Methods]] · **Up:** [[Security Overview]] · **Next:** [[Spring Security Pipeline]]
+**Related:** [[Dependency Injection]] · [[@Bean and @Configuration]] · [[SecurityConfig]] · [[Auth flow]]

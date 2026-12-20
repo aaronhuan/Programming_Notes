@@ -1,3 +1,6 @@
+---
+type: mixed
+---
 ## Filter 
 before any request reaches your controller, it passes through a series of filter. 
 each filter can either:
@@ -237,3 +240,8 @@ public class FilterConfig {
 	<artifactId>spring-boot-starter-security</artifactId> 
 </dependency>
 ```
+
+
+---
+**Prev:** [[Passwords & Hashing]] · **Up:** [[Security Overview]] · **Next:** [[SecurityConfig]]
+**Related:** [[@Bean and @Configuration]] · [[SecurityConfig]] · [[CORS]] · [[JwtService & JwtAuthenticationFilter]] · [[Auth flow]]

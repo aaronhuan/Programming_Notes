@@ -1,4 +1,6 @@
-
+---
+type: code
+---
 Part of [[Dependency Injection]]. Marks an **injection point** and tells Spring: "fill this in with a bean from the container." Matching is **by type**.
 
 > [!note]
@@ -67,5 +69,10 @@ public class Car {
 If no matching bean exists, skip the injection instead of failing. The value may be `null`.
 
 ## Next
-- `@Qualifier` / `@Primary`: multiple beans of the same type
-- `@Bean` + `@Configuration`: define beans manually
+- [[@Qualifier]] / [[@Primary]]: multiple beans of the same type
+- [[@Bean and @Configuration]]: define beans manually
+
+
+---
+**Prev:** [[Dependency Injection]] · **Up:** [[SpringBoot Overview]] · **Next:** [[@Qualifier]]
+**Related:** [[Dependency Injection]] · [[@Qualifier]] · [[@Primary]]

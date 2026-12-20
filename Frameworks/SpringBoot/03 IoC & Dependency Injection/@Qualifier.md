@@ -1,3 +1,6 @@
+---
+type: code
+---
 When using Autowiring, you may have many @components/class implementing the same interface
 so to tell Spring which specific component to use, use @qualifier
 
@@ -43,3 +46,8 @@ public class DemoController {
 
 }
 ```
+
+
+---
+**Prev:** [[@Autowired]] · **Up:** [[SpringBoot Overview]] · **Next:** [[@Primary]]
+**Related:** [[@Autowired]] · [[@Primary]]
