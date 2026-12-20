@@ -333,3 +333,168 @@ it allows traffic between all subnets local to VPC, able to communicate locally 
 
 - **Stateless (ACL):** Every request and response is evaluated independently.
 - **Stateful (Security Group):** If inbound traffic is allowed, the response is automatically allowed.
+
+
+
+## Storage
+
+#### File Storage
+Organized in a tree-like hierarchy
+usecases:
+- web serving 
+- analystics
+- media & entertainment
+- home directories
+
+EFS = set and forget that grows and shrinks with amount of files.
+only pay for storage used and can choose range of storage class (standard/multiAZ vs one zone)
+
+FSx -> more broad with other file systems besides linux 
+#### Block Storage
+EC2 has an instance storage that is attached that acts as storage and is temporary (built-in drive)
+block storage splits files into fixed-size chunks of data called blocks w/ their own addresses. Each block = individual piece of data storage. 
+
+if you want to change 1 character in a file, you would just change the block/piece of file that contains character. 
+
+optimized for low-latency operations (high performance workloads/transactions, I/O intensive)
+- transactional workloads
+- containers
+- virtual machines
+
+EBS directly replaces EC2 instance storage 
+organized into two main categories: solid-state drives (SSDs) and hard-disk drives (HDDs).
+SSDs are used for transactional workloads with frequent read/write operations with small I/O size. HDDs are used for large streaming workloads that need high throughput performance.  AWS offers two types of each.
+
+auto replicated in AZ
+when activated all EBS support encryption
+persistent
+EBS backups = incremental snapshots (uses S3 under the hood)
+
+1:1 - most are connected to 1 EC2 instance at a time (can only attach to EC2)
+size limitations
+Meaning, you can run out of storage and u can't pull out whatever is stored that's already connected to 1 EC2 instance
+#### Object Storage
+Objects are treated as a single distinct unit of data when stored. 
+stored in a flat structure (no folders/dir/hierarchies), each has unique identifiers
+
+if u change a character in an object -> the entire object must be updated 
+
+is unlimited, is high in availability (multi-AZ storage)
+S3 -> does not need to be tied down to a compute 
+-data archiving
+-backup and recovery
+-rich media
+
+
+Actually using S3
+- create a bucket (unique) for HTTP
+- click on the bucket -> upload -> add files 
+- click on the uploaded object -> has meta data + URL of the object
+
+Accessing objects in S3 
+- all object URLs are private by default
+
+The object key (key name) uniquely identifies the object in an Amazon S3 bucket. When you create an object, you specify the key name
+![[Pasted image 20260530151333.png]]
+
+
+Can attach S3 bucket policy 
+- JSON 
+- specify what actions are allowed/denied on the bucket 
+- can only be placed on buckets
+
+You are able to manage lifecycle via 
+1. manually changing the S3 bucket type
+2. automate it 
+		- **Transition actions** define when objects should transition to another storage class.
+		- **Expiration actions** define when objects expire and should be permanently deleted.
+
+
+
+**Relating back to traditional storage systems  
+
+If you have worked with on-premises storage, you might already be familiar with block, file, and object storage. Consider the following technologies and how they relate to systems that you might have seen before:
+
+-   **Block storage** in the cloud is analogous to direct-attached storage (DAS) or a storage area network (SAN).
+
+- **File storage** systems are often supported with a network-attached storage (NAS) server.
+
+Adding storage in a traditional data center is a rigid process—the storage solutions must be purchased, installed, and configured. With cloud computing, the process is more flexible. You can create, delete, and modify storage solutions within a matter of minutes.)
+
+## Databases
+
+Unmanaged databases = responsible for all aspects of operation, with AWS u manage everything but hardware and underlying infra
+
+Managed databases = shift more work to AWS, 
+
+
+Amazon RDS -> placed into a subnet (bound to 1 AZ), 
+- supports most of the popular RDBMSs (Oracle, SQL Server, MySQL, PostgreSQL, MariaDB, Aurora)
+- built from compute and storage (DB instance), underneath is an EC2 instance (however RDS manages it instead of EC2 console)
+- RDS multi-AZ deployment, managed data replication & failover
+
+Amazon Aurora = large amount of data, high availability, low latency (compatible w/ mysql and postgresql)
+- data is stored in cluster volumes (single virtual columes that use solid state drives/SSDs)
+- cluster volume contains copies of data accross 3 AZs in a region
+- nonpersistent, temp files, Aurora uses local storage
+
+RDS is charged per hour of runtime
+
+Amazon DynamoDB (NoSQL DB) - key, value pairs
+
+DynamoDB is charged by usable of table and amount of data you are reading from table.
+
+DocumentDB = file DB w/ mongoDB feel
+DocumentDB is good for content management, catalogs, user profiles 
+need to define Partition key (primary key, that makes a item unique)
+each item in table has attributes ie employee item has attributes name, age, position
+encrypted at rest via AWS KMS
+
+Nepttune = graph DB
+
+Amazon ElastiCache = fully managed in-memory caching (Redis/Memcaches)
+Amazon MemoryDB for Redis= Redis-compable, durable, in-memory DB service. Microsecond read latency, single-digit millisecond write latency, high throughput, multiAZ.
+
+Amazon Keyspaces (for Apache Cassandra)= high-volume applications w/ pattern, mainly for Cassandra.
+
+Amazon Timestream = fast scalable, serverless DB service for IoT
+![[Pasted image 20260601230930.png]]
+
+# Monitoring, load balancing, and Scaling
+Monitoring- use metrics to monitor health and answer questions 
+S3 metrics: size of objects in a bucket, # of objects stored in bucket, # HTTP request made to a bucket
+RDS metrics: DB connections, CPU utilization of an instance, Disk space consumption
+EC2 metrics: CPU utilization, network utilization, disk performance, status checks
+
+
+At a high level client -> ELB -> one of the EC2 instance 
+so the ELB looks like a single point of failure
+however this is not the case 
+ELB is highly available, automatically scalable, a region service
+
+ELB supports 2 health checks 
+- Establishing a connection to a backend EC2 instance using TCP and marking the instance as available if the connection is successful.
+    
+- •
+    
+    Making an HTTP or HTTPS request to a webpage that you specify and validating that an HTTP response code is returned.
+
+types of Load balancers 
+Application Load balancer Layer7: HTTP/HTTPS
+need:
+- Listener - client side, provide a port to listen to
+- Target group - group of backend resource that u want to split incoming traffic
+- Rule - associate a target group to listener. Made of 2 conditions: source IP address of client, decide which target group to send the traffic to
+
+internet-facing :route internet -> backend service  
+internal facing :  private IP -> private IP i.e. web tier to app tier
+
+
+Network Load Balancer Layer 4: TCP/UDP/TLS
+Gateway Load Balancer Layer 3+4 IP
+![[Pasted image 20260603230606.png]]
+
+AWS Cloud Adoption Framework (CAF)
+
+
+

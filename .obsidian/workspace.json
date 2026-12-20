@@ -4,50 +4,123 @@
     "type": "split",
     "children": [
       {
-        "id": "22f600cc5bcaec9c",
+        "id": "64b3566bd46409ee",
         "type": "tabs",
-        "dimension": 81.30026809651476,
         "children": [
           {
-            "id": "2f17dfa21029aec1",
+            "id": "f49e40848c4efadd",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Cloud/AWS Solution Architect.md",
+                "file": "Frameworks/SpringBoot/Core Theory/Core Overview.md",
                 "mode": "source",
-                "source": false,
-                "backlinks": false
+                "source": false
               },
               "icon": "lucide-file",
-              "title": "AWS Solution Architect"
-            },
-            "group": "ba0e270a4a484b90"
-          }
-        ]
-      },
-      {
-        "id": "0b7a75b97b891bbd",
-        "type": "tabs",
-        "dimension": 18.699731903485254,
-        "children": [
+              "title": "Core Overview"
+            }
+          },
           {
-            "id": "ac600f70068c4535",
+            "id": "0010ad1ff1f5aec5",
             "type": "leaf",
             "state": {
-              "type": "outline",
+              "type": "markdown",
               "state": {
-                "file": "Cloud/AWS Solution Architect.md",
-                "followCursor": false,
-                "showSearch": false,
-                "searchQuery": ""
+                "file": "Frameworks/SpringBoot/Core Code/Main.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "lucide-list",
-              "title": "Outline of AWS Solution Architect"
-            },
-            "group": "ba0e270a4a484b90"
+              "icon": "lucide-file",
+              "title": "Main"
+            }
+          },
+          {
+            "id": "e99bbf90b2e87f3e",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Frameworks/SpringBoot/Core Theory/Core Overview.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Core Overview"
+            }
+          },
+          {
+            "id": "4180f933b8ebb2e7",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Frameworks/SpringBoot/Core Code/POM.XML.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "POM.XML"
+            }
+          },
+          {
+            "id": "9bbfc29816a2a611",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Frameworks/SpringBoot/Core Code/Main Spring Boot application class.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Main Spring Boot application class"
+            }
+          },
+          {
+            "id": "a2f434611bfc895e",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Frameworks/SpringBoot/Core Code/@Bean.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "@Bean"
+            }
+          },
+          {
+            "id": "133b85efefd208b2",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Frameworks/SpringBoot/Core Code/@Qualifier.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "@Qualifier"
+            }
+          },
+          {
+            "id": "2fc8798eda2ad658",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Frameworks/SpringBoot/Core Code/Application Properties.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Application Properties"
+            }
           }
-        ]
+        ],
+        "currentTab": 7
       }
     ],
     "direction": "vertical"
@@ -67,7 +140,9 @@
               "type": "file-explorer",
               "state": {
                 "sortOrder": "alphabetical",
-                "autoReveal": false
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
               },
               "icon": "lucide-folder-closed",
               "title": "Files"
@@ -104,8 +179,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 200,
-    "collapsed": true
+    "width": 321.5
   },
   "right": {
     "id": "6278d677f5d34100",
@@ -211,54 +285,54 @@
       "bases:Create new base": false
     }
   },
-  "active": "2f17dfa21029aec1",
+  "active": "2fc8798eda2ad658",
   "lastOpenFiles": [
-    "Pasted image 20260525165130.png",
-    "Pasted image 20260525155952.png",
-    "Pasted image 20260525154501.png",
-    "Pasted image 20260525151556.png",
-    "Leetcode Notes/Grid, Graph (2-d Array).md",
-    "Leetcode Notes/Linked List.md",
-    "Programming Languages/Java Notes/Recursion.md",
-    "Programming Languages/Java Notes/Streams.md",
-    "Cloud/AWS Solution Architect.md",
-    "Screenshot_24-5-2026_211141_skillbuilder.aws.jpeg",
-    "Screenshot_23-5-2026_221012_skillbuilder.aws.jpeg",
-    "Cloud/AWS Cloud Practitioners.md",
-    "AWS Cloud Notes.pdf",
-    "Untitled",
-    "Images/rds_multiaz_vs_read_replica.svg",
-    "Images/vpc_networking_structure.svg",
-    "Images/transit_gateway_vs_vpc_peering.svg",
-    "Images/Pasted image 20260421232145.png",
-    "Images/Pasted image 20260503222052.png",
-    "Cloud",
-    "Leetcode Notes/Trees.md",
-    "Programming Languages/Java Notes/Iterator.md",
-    "Programming Languages/Java Notes/Iterators.md",
-    "Leetcode Notes/Combinatorics.md",
-    "Programming Languages/Java Notes/Sorting.md",
-    "Programming Languages/Java Notes/Lambda Expression.md",
-    "Programming Languages/Java Notes/MultiThreading.md",
-    "AI, ML/AI, ML Overview.md",
-    "AI, ML/NLP.md",
-    "AI, ML/Mathematical Foundations/Mathematical Foundations Overview.md",
-    "AI, ML/Mathematical Foundations",
-    "Leetcode Notes/Leetcode Overview.md",
-    "AI, ML",
-    "Programming Languages/Java Notes/Overview.md",
-    "AI/ML.md",
-    "AI",
-    "Programming Languages/Java Notes/Collections Framework.md",
-    "Leetcode Notes/Traversals.md",
-    "Leetcode Notes",
-    "Programming Languages/Java Notes/Java Basics.md",
-    "Programming Languages/Java Notes/Java.md",
+    "Frameworks/SpringBoot/Core Code/@Bean and @Configuration.md",
+    "Frameworks/SpringBoot/Core Code/Pre & post configuration.md",
+    "Frameworks/SpringBoot/Core Code/@Autowired.md",
+    "Frameworks/SpringBoot/Core Theory/Core Overview.md",
+    "Pasted image 20261220122930.png",
+    "Frameworks/SpringBoot/Core Theory/Starting and Initializr.md",
+    "Frameworks/SpringBoot/Core Code/@Primary.md",
+    "Pasted image 20261220104806.png",
+    "Frameworks/SpringBoot/Core Code/@Qualifier.md",
+    "Images/Pasted image 20261218002329.png",
+    "Frameworks/SpringBoot/Core Theory/Maven & Folder Structure.md",
+    "Frameworks/SpringBoot/Core Code/Main Spring Boot application class.md",
+    "Frameworks/SpringBoot/Core Code/POM.XML.md",
+    "Frameworks/SpringBoot/Core Code/Application Properties.md",
+    "Frameworks/SpringBoot/Core Code/A - order.md",
+    "Frameworks/SpringBoot/Core Code/REST Controller.md",
+    "Pasted image 20261214165102.png",
+    "Pasted image 20261214164255.png",
+    "Pasted image 20261214164051.png",
+    "Images/image 20261214162625.png",
+    "Images/Pasted image 20261214161609.png",
+    "Images/Pasted image 20261214161557.png",
+    "Images/Pasted image 20261213234239.png",
     "Frameworks/SpringBoot/SpringBoot Overview.md",
     "Frameworks/Django.md",
+    "Frameworks/SpringBoot/Security/Spring Security Pipeline.md",
+    "Frameworks/SpringBoot/Security/Security Overview.md",
+    "Frameworks/SpringBoot/Security/Passwords & Hashing.md",
+    "Frameworks/SpringBoot/Security/JWT (JSON Web Token).md",
+    "Frameworks/SpringBoot/Security/Auth flow.md",
+    "Frameworks/SpringBoot/Untitled.md",
+    "Frameworks/SpringBoot/Core Code",
+    "Images/AWS Cloud Notes.pdf",
+    "Untitled 1",
+    "Frameworks/SpringBoot/Security/CORS.md",
+    "Programming Languages/XML (eXtensible Markup Language).md",
+    "Frameworks/React.md",
+    "Leetcode Notes/Grid, Graph (2-d Array).md",
+    "Leetcode Notes/Trees.md",
+    "Frameworks/SpringBoot/Core Theory",
+    "Cloud",
+    "AI, ML/Mathematical Foundations",
+    "AI, ML",
+    "AI",
+    "Leetcode Notes",
     "Untitled 2.base",
-    "Untitled 1.base",
-    "Untitled.base",
     "Untitled 2.canvas",
     "Untitled 1.canvas",
     "Untitled.canvas"
